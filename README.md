@@ -40,7 +40,7 @@ valuation metrics and stores company financial information.
 - [x] Create Company class
 - [x] Implement financial calculations
 - [x] Build interactive menu
-- [ ] Add company comparison
+- [x] Add company comparison
 - [ ] Implement CSV storage
 - [ ] Add input validation
 - [ ] Add financial visualization
@@ -81,6 +81,19 @@ Users can select options through the interactive menu.
 
 Intrinsic will store company information and calculate financial
 ratios using a separate valuation calculator class.
+
+
+### Company Comparison
+
+Users can enter financial information for multiple companies
+and select two companies to compare.
+
+Intrinsic calculates P/E and EV/EBITDA ratios for both
+companies and displays the results side by side.
+
+This allows users to evaluate differences in company
+valuations using consistent financial metrics.
+
 
 
 ### Valuation Calculations
