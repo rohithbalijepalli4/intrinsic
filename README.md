@@ -39,7 +39,7 @@ valuation metrics and stores company financial information.
 - [x] Set up project structure
 - [x] Create Company class
 - [x] Implement financial calculations
-- [ ] Build interactive menu
+- [x] Build interactive menu
 - [ ] Add company comparison
 - [ ] Implement CSV storage
 - [ ] Add input validation
@@ -54,19 +54,27 @@ valuation metrics and stores company financial information.
 
 ### Requirements
 
-Java Development Kit (JDK) 17 or later.
+- Java Development Kit (JDK) 17 or later.
+- Terminal
 
-### Current Development Version
+### Instructions
 
-Compile the Java files:
+1. Clone the GitHub repository.
+2. Navigate to the project directory.
+3. Compile the Java files:
 
-    javac src/*.java
+       javac src/*.java
 
-Run the valuation calculator test:
+4. Run the application:
 
-    java -cp src CalculatorTest
+       java -cp src Main
 
-The interactive application menu is currently under development.
+### Current Features
+
+The program currently supports adding companies and viewing
+financial valuation metrics.
+
+Users can select options through the interactive menu.
 
 
 ## How It Works
