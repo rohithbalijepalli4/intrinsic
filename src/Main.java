@@ -1,13 +1,32 @@
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.IOException;
+import java.nio.file.Path;
 
 public class Main {
 
     private static final Scanner scanner = new Scanner(System.in);
     private static final ArrayList<Company> companies = new ArrayList<>();
 
+    private static final Path DATA_FILE =
+            Path.of("data", "companies.csv");
+
     public static void main(String[] args) {
+
+        // Load previously saved companies when the program starts.
+        try {
+            companies.addAll(CsvStore.load(DATA_FILE));
+
+            System.out.println("Loaded " + companies.size()
+                    + " saved companies.");
+
+        } catch (IOException e) {
+            System.out.println("Unable to load saved data: "
+                    + e.getMessage());
+            return;
+        }
+
         boolean running = true;
 
         while (running) {
@@ -15,7 +34,8 @@ public class Main {
             System.out.println("1. Add Company");
             System.out.println("2. View Valuations");
             System.out.println("3. Compare Companies");
-            System.out.println("4. Exit");
+            System.out.println("4. Save Companies");
+            System.out.println("5. Save and Exit");
             System.out.print("Select an option: ");
 
             String choice = scanner.nextLine();
@@ -24,15 +44,25 @@ public class Main {
                 case "1":
                     addCompany();
                     break;
+
                 case "2":
                     viewCompanies();
                     break;
+
                 case "3":
                     compareCompanies();
                     break;
+
                 case "4":
-                    running = false;
+                    saveCompanies();
                     break;
+
+                case "5":
+                    if (saveCompanies()) {
+                        running = false;
+                    }
+                    break;
+
                 default:
                     System.out.println("Invalid option.");
             }
@@ -42,8 +72,18 @@ public class Main {
     }
 
     private static void addCompany() {
+
         System.out.print("Company name: ");
         String name = scanner.nextLine();
+
+        // Commas would interfere with the simple CSV storage format.
+        while (name.isBlank() || name.contains(",")) {
+            System.out.println(
+                    "Company name cannot be empty or contain commas.");
+
+            System.out.print("Company name: ");
+            name = scanner.nextLine();
+        }
 
         double price = readNumber("Stock price: ");
         double eps = readNumber("Earnings per share: ");
@@ -57,16 +97,19 @@ public class Main {
         );
 
         companies.add(company);
+
         System.out.println("Company added successfully.");
     }
 
     private static void viewCompanies() {
+
         if (companies.isEmpty()) {
             System.out.println("No companies added yet.");
             return;
         }
 
         for (Company company : companies) {
+
             System.out.println("\n" + company.getName());
 
             double ev =
@@ -79,14 +122,17 @@ public class Main {
                     ValuationCalculator.evToEbitda(company);
 
             System.out.printf("Enterprise Value: $%,.2f%n", ev);
+
             System.out.println("P/E Ratio: "
                     + ValuationCalculator.formatMultiple(pe));
+
             System.out.println("EV/EBITDA: "
                     + ValuationCalculator.formatMultiple(evEbitda));
         }
     }
 
     private static void compareCompanies() {
+
         if (companies.size() < 2) {
             System.out.println("Add at least two companies first.");
             return;
@@ -103,19 +149,21 @@ public class Main {
         int second;
 
         while (true) {
+
             int a = readInteger("First company number: ");
             int b = readInteger("Second company number: ");
 
-            if (a < 1 || b < 1 ||
-                a > companies.size() || b > companies.size() ||
-                a == b) {
+            if (a < 1 || b < 1
+                    || a > companies.size()
+                    || b > companies.size()
+                    || a == b) {
 
                 System.out.println(
                         "Select two different valid companies.");
                 continue;
             }
 
-            // Menu numbering starts at 1, but ArrayList indices start at 0.
+            // The menu starts at 1, but ArrayList indices start at 0.
             first = a - 1;
             second = b - 1;
             break;
@@ -127,7 +175,9 @@ public class Main {
         System.out.println("\n=== VALUATION COMPARISON ===");
 
         System.out.printf("%-18s %-18s %-18s%n",
-                "Metric", companyA.getName(), companyB.getName());
+                "Metric",
+                companyA.getName(),
+                companyB.getName());
 
         System.out.printf("%-18s %-18s %-18s%n",
                 "P/E Ratio",
@@ -144,12 +194,30 @@ public class Main {
                         ValuationCalculator.evToEbitda(companyB)));
     }
 
+    private static boolean saveCompanies() {
+
+        try {
+            CsvStore.save(DATA_FILE, companies);
+
+            System.out.println("Companies saved successfully.");
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Unable to save companies: "
+                    + e.getMessage());
+            return false;
+        }
+    }
+
     private static int readInteger(String prompt) {
+
         while (true) {
             System.out.print(prompt);
 
             try {
-                return Integer.parseInt(scanner.nextLine().trim());
+                return Integer.parseInt(
+                        scanner.nextLine().trim());
+
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number.");
             }
@@ -157,13 +225,13 @@ public class Main {
     }
 
     private static double readNumber(String prompt) {
+
         while (true) {
             System.out.print(prompt);
 
             try {
                 double value = Double.parseDouble(
-                        scanner.nextLine().trim()
-                );
+                        scanner.nextLine().trim());
 
                 if (!Double.isFinite(value)) {
                     System.out.println("Enter a finite number.");
@@ -171,10 +239,10 @@ public class Main {
                 }
 
                 return value;
+
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a valid number.");
             }
         }
     }
 }
-

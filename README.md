@@ -41,7 +41,7 @@ valuation metrics and stores company financial information.
 - [x] Implement financial calculations
 - [x] Build interactive menu
 - [x] Add company comparison
-- [ ] Implement CSV storage
+- [x] Implement CSV storage
 - [ ] Add input validation
 - [ ] Add financial visualization
 - [ ] Complete system diagram
@@ -51,6 +51,34 @@ valuation metrics and stores company financial information.
 
 
 ## How to Run
+
+### Requirements
+
+Java Development Kit (JDK) 17 or later.
+
+### Instructions
+
+1. Clone the GitHub repository.
+2. Open the Intrinsic project folder.
+3. Compile the program:
+
+       javac src/*.java
+
+4. Run the program:
+
+       java -cp src Main
+
+### Menu Options
+
+1. Add Company
+2. View Valuations
+3. Compare Companies
+4. Save Companies
+5. Save and Exit
+
+Company data is stored in data/companies.csv and loaded
+automatically when the program starts.
+
 
 ### Requirements
 
@@ -81,6 +109,28 @@ Users can select options through the interactive menu.
 
 Intrinsic will store company information and calculate financial
 ratios using a separate valuation calculator class.
+
+
+### Company Comparison
+
+Intrinsic allows users to compare two companies using
+P/E and EV/EBITDA ratios.
+
+The program displays both companies' valuation multiples
+side by side to make financial comparisons easier.
+
+### Data Storage
+
+Intrinsic stores company financial information in CSV format.
+
+When a user selects Save Companies or Save and Exit, the program
+writes the company's financial information to data/companies.csv.
+
+When Intrinsic starts again, it loads the saved information
+automatically.
+
+CSV storage was chosen because it provides a simple way to
+store financial records without requiring a database.
 
 
 ### Company Comparison
