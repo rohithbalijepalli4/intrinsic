@@ -38,7 +38,7 @@ valuation metrics and stores company financial information.
 
 - [x] Set up project structure
 - [x] Create Company class
-- [ ] Implement financial calculations
+- [x] Implement financial calculations
 - [ ] Build interactive menu
 - [ ] Add company comparison
 - [ ] Implement CSV storage
@@ -49,11 +49,45 @@ valuation metrics and stores company financial information.
 
 ## How to Run
 
-Instructions will be added as development progresses.
+
+## How to Run
+
+### Requirements
+
+Java Development Kit (JDK) 17 or later.
+
+### Current Development Version
+
+Compile the Java files:
+
+    javac src/*.java
+
+Run the valuation calculator test:
+
+    java -cp src CalculatorTest
+
+The interactive application menu is currently under development.
+
 
 ## How It Works
 
 Intrinsic will store company information and calculate financial
 ratios using a separate valuation calculator class.
+
+
+### Valuation Calculations
+
+Intrinsic calculates three financial metrics:
+
+- P/E Ratio = Stock Price / Earnings Per Share
+- Enterprise Value = Market Capitalization + Total Debt - Cash
+- EV/EBITDA = Enterprise Value / EBITDA
+
+If earnings per share or EBITDA are zero or negative, the
+corresponding ratio is displayed as N/A.
+
+These calculations allow users to compare basic company
+valuations using consistent financial metrics.
+
 
 ## Demo
