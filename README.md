@@ -37,7 +37,7 @@ valuation metrics and stores company financial information.
 ## Roadmap
 
 - [x] Set up project structure
-- [ ] Create Company class
+- [x] Create Company class
 - [ ] Implement financial calculations
 - [ ] Build interactive menu
 - [ ] Add company comparison
