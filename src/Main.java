@@ -36,6 +36,7 @@ public class Main {
             System.out.println("3. Compare Companies");
             System.out.println("4. Save Companies");
             System.out.println("5. Save and Exit");
+	    System.out.println("6. View Valuation Chart");
             System.out.print("Select an option: ");
 
             String choice = scanner.nextLine();
@@ -62,6 +63,10 @@ public class Main {
                         running = false;
                     }
                     break;
+
+   	        case "6":
+       		    ValuationChart.display(companies);
+       		    break;
 
                 default:
                     System.out.println("Invalid option.");
