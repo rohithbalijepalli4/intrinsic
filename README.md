@@ -1,69 +1,109 @@
+k
 # Intrinsic
 
-A Java-based company valuation and financial analysis tool.
+A Java-based company valuation and financial analysis application.
 
 ## The Problem
 
-Comparing companies using financial metrics can be
-time-consuming when calculations must be performed manually.
+Comparing companies through financial metrics can be
+time-consuming when calculations are performed manually.
 
-Intrinsic simplifies this process by allowing users to enter
-company information, calculate valuation ratios, and compare
-different companies.
+Intrinsic simplifies basic financial analysis by allowing
+users to enter company data, calculate common valuation
+ratios, and compare companies within one application.
 
 ## Project Goal
 
-Build a Java command-line application that calculates financial
-valuation metrics and stores company financial information.
+Intrinsic is designed to make financial comparisons more
+accessible through a simple command-line interface.
 
-## Planned Features
+Users can enter company information, analyze financial
+metrics, and save their work for future use.
 
-- Enter company financial information
-- Calculate P/E ratios
-- Calculate enterprise value
-- Calculate EV/EBITDA ratios
-- Compare companies
-- Save and load information using CSV files
+## How It Works
+
+Intrinsic uses separate Java classes to manage company
+information, calculate valuation ratios, compare companies,
+and store data.
+
+Users enter financial information including stock price,
+earnings per share, market capitalization, total debt,
+cash, and EBITDA.
+
+### Financial Calculations
+
+P/E Ratio = Stock Price / Earnings Per Share
+
+Enterprise Value = Market Capitalization + Debt - Cash
+
+EV/EBITDA = Enterprise Value / EBITDA
+
+These calculations are simplified valuation metrics.
+A lower multiple does not automatically mean that a
+company is undervalued.
+
+### Company Comparisons
+
+Users can select two companies and compare their P/E
+and EV/EBITDA ratios side by side.
+
+### CSV Storage
+
+Company information is saved in data/companies.csv.
+
+The application loads previously saved companies when
+it starts and allows users to save additional data.
+
+### Input Validation
+
+Intrinsic handles nonnumeric inputs and rejects negative
+stock prices, market capitalization, debt, and cash.
+
+P/E and EV/EBITDA are displayed as N/A when their
+respective denominators are zero or negative.
+
+### Financial Visualization
+
+Users can display a text-based EV/EBITDA chart to compare
+valuation multiples across companies.
+
+### System Diagram
+
+![Intrinsic System Diagram](docs/system-diagram.png)
 
 ## Tech Stack
 
-- Java
-- Java Standard Library
-- Command-line interface
-- CSV files for data storage
-- Git and GitHub
+- Language: Java
+- Libraries: Java Standard Library
+- Interface: Command-line
+- Data Storage: CSV
+- Development: Terminal and Nano
+- Version Control: Git and GitHub
 
-## Roadmap
-
-- [x] Set up project structure
-- [x] Create Company class
-- [x] Implement financial calculations
-- [x] Build interactive menu
-- [x] Add company comparison
-- [x] Implement CSV storage
-- [x] Add input validation
-- [ ] Add financial visualization
-- [ ] Complete system diagram
-- [ ] Record final video walkthrough
-
-## How to Run
-
+No external APIs or third-party libraries are required.
 
 ## How to Run
 
 ### Requirements
 
-Java Development Kit (JDK) 17 or later.
+- JDK 17 or later
+- Terminal or command-line interface
 
-### Instructions
+### Setup
 
-1. Clone the GitHub repository.
-2. Open the Intrinsic project folder.
-3. Compile the program:
+1. Clone the repository:
+
+       git clone https://github.com/rohithbalijepalli4/intrinsic.git
+
+2. Open the project directory:
+
+       cd intrinsic
+
+3. Compile the Java files:
 
        javac src/*.java
 
-4. Run the program:
+4. Run the application:
 
        java -cp src Main
 
@@ -74,103 +114,53 @@ Java Development Kit (JDK) 17 or later.
 3. Compare Companies
 4. Save Companies
 5. Save and Exit
+6. View Valuation Chart
 
-Company data is stored in data/companies.csv and loaded
-automatically when the program starts.
+## Example Input
 
+Company Name: Example Corp
+Stock Price: 50
+Earnings Per Share: 5
+Market Capitalization: 500000000
+Debt: 100000000
+Cash: 50000000
+EBITDA: 75000000
 
-### Requirements
+## Example Output
 
-- Java Development Kit (JDK) 17 or later.
-- Terminal
+Company: Example Corp
+Enterprise Value: $550,000,000.00
+P/E Ratio: 10.00x
+EV/EBITDA: 7.33x
 
-### Instructions
+## Development Roadmap
 
-1. Clone the GitHub repository.
-2. Navigate to the project directory.
-3. Compile the Java files:
+### MVP
+- [x] Set up Java project and GitHub repository
+- [x] Create Company class
+- [x] Implement financial calculations
+- [x] Build interactive menu
+- [x] Add company comparisons
+- [x] Implement CSV storage
+- [x] Add input validation
 
-       javac src/*.java
+### Schedule Features
+- [x] Add EV/EBITDA visualization
+- [ ] Implement discounted cash flow modeling
+- [ ] Integrate external financial data APIs
 
-4. Run the application:
+### Documentation
+- [x] Write README
+- [x] Complete system diagram
+- [ ] Record final video walkthrough
 
-       java -cp src Main
+## Future Improvements
 
-### Current Features
-
-The program currently supports adding companies and viewing
-financial valuation metrics.
-
-Users can select options through the interactive menu.
-
-
-## How It Works
-
-Intrinsic will store company information and calculate financial
-ratios using a separate valuation calculator class.
-
-
-### Input Validation
-
-Intrinsic validates user inputs to prevent invalid financial
-calculations. Stock prices, market capitalization, debt, and
-cash cannot be negative.
-
-Earnings per share and EBITDA may be negative because companies
-can report financial losses.
-
-If EPS or EBITDA is zero or negative, the corresponding
-valuation ratio is displayed as N/A.
-
-
-### Company Comparison
-
-Intrinsic allows users to compare two companies using
-P/E and EV/EBITDA ratios.
-
-The program displays both companies' valuation multiples
-side by side to make financial comparisons easier.
-
-### Data Storage
-
-Intrinsic stores company financial information in CSV format.
-
-When a user selects Save Companies or Save and Exit, the program
-writes the company's financial information to data/companies.csv.
-
-When Intrinsic starts again, it loads the saved information
-automatically.
-
-CSV storage was chosen because it provides a simple way to
-store financial records without requiring a database.
-
-
-### Company Comparison
-
-Users can enter financial information for multiple companies
-and select two companies to compare.
-
-Intrinsic calculates P/E and EV/EBITDA ratios for both
-companies and displays the results side by side.
-
-This allows users to evaluate differences in company
-valuations using consistent financial metrics.
-
-
-
-### Valuation Calculations
-
-Intrinsic calculates three financial metrics:
-
-- P/E Ratio = Stock Price / Earnings Per Share
-- Enterprise Value = Market Capitalization + Total Debt - Cash
-- EV/EBITDA = Enterprise Value / EBITDA
-
-If earnings per share or EBITDA are zero or negative, the
-corresponding ratio is displayed as N/A.
-
-These calculations allow users to compare basic company
-valuations using consistent financial metrics.
-
+Future versions could include discounted cash flow
+valuation, automatic retrieval of financial statements,
+and interactive financial visualizations.
 
 ## Demo
+
+Video Walkthrough: Coming soon.
+
