@@ -1,4 +1,4 @@
-k
+
 # Intrinsic
 
 A Java-based company valuation and financial analysis application.
@@ -152,7 +152,7 @@ EV/EBITDA: 7.33x
 ### Documentation
 - [x] Write README
 - [x] Complete system diagram
-- [ ] Record final video walkthrough
+- [x] Record final video walkthrough
 
 ## Future Improvements
 
