@@ -85,11 +85,11 @@ public class Main {
             name = scanner.nextLine();
         }
 
-        double price = readNumber("Stock price: ");
+        double price = readNonNegative("Stock price: ");
         double eps = readNumber("Earnings per share: ");
-        double cap = readNumber("Market capitalization: ");
-        double debt = readNumber("Total debt: ");
-        double cash = readNumber("Cash: ");
+        double cap = readNonNegative("Market capitalization: ");
+        double debt = readNonNegative("Total debt: ");
+        double cash = readNonNegative("Cash: ");
         double ebitda = readNumber("EBITDA: ");
 
         Company company = new Company(
@@ -245,4 +245,19 @@ public class Main {
             }
         }
     }
+
+
+private static double readNonNegative(String prompt) {
+    while (true) {
+        double value = readNumber(prompt);
+
+        if (value >= 0) {
+            return value;
+        }
+
+        System.out.println("Value cannot be negative.");
+    }
+}
+
+
 }

@@ -1,4 +1,3 @@
-
 # Intrinsic
 
 A Java-based company valuation and financial analysis tool.
@@ -42,7 +41,7 @@ valuation metrics and stores company financial information.
 - [x] Build interactive menu
 - [x] Add company comparison
 - [x] Implement CSV storage
-- [ ] Add input validation
+- [x] Add input validation
 - [ ] Add financial visualization
 - [ ] Complete system diagram
 - [ ] Record final video walkthrough
@@ -109,6 +108,19 @@ Users can select options through the interactive menu.
 
 Intrinsic will store company information and calculate financial
 ratios using a separate valuation calculator class.
+
+
+### Input Validation
+
+Intrinsic validates user inputs to prevent invalid financial
+calculations. Stock prices, market capitalization, debt, and
+cash cannot be negative.
+
+Earnings per share and EBITDA may be negative because companies
+can report financial losses.
+
+If EPS or EBITDA is zero or negative, the corresponding
+valuation ratio is displayed as N/A.
 
 
 ### Company Comparison
