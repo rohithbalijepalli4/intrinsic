@@ -162,4 +162,5 @@ and interactive financial visualizations.
 
 ## Demo
 
-[Watch the Intrinsic Video Walkthrough](https://youtu.be/vc6NTmUQs0k)
+[Watch the Video Walkthrough](https://youtu.be/vc6NTmUQs0k)
+
